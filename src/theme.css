@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+/**
+ * Tokens de tema Vantage + biblioteca de animaciones.
+ *
+ * Paleta base:
+ *   #3B3486  indigo profundo
+ *   #38BDF8  sky luminoso
+ *   #EEF0FA  lavanda tenue
+ */
+
+@theme {
+  --color-vantage-50:  #eef0fa;
+  --color-vantage-100: #d8dbf1;
+  --color-vantage-200: #b3b7e2;
+  --color-vantage-300: #8b8dcf;
+  --color-vantage-400: #6764b8;
+  --color-vantage-500: #4d47a2;
+  --color-vantage-600: #3b3486;
+  --color-vantage-700: #322c72;
+  --color-vantage-800: #29245c;
+  --color-vantage-900: #1d1a44;
+
+  --color-sky-brand-50:  #eff9fe;
+  --color-sky-brand-100: #d8f0fd;
+  --color-sky-brand-200: #b0e2fb;
+  --color-sky-brand-300: #7ecff8;
+  --color-sky-brand-400: #38bdf8;
+  --color-sky-brand-500: #0ea5e9;
+  --color-sky-brand-600: #0284c7;
+}
+
+:root {
+  --vg-primary:      #3b3486;
+  --vg-primary-dark: #29245c;
+  --vg-accent:       #38bdf8;
+  --vg-accent-light: #7ecff8;
+  --vg-surface:      #eef0fa;
+  --vg-surface-card: #ffffff;
+
+  --vg-text:         #1e1a44;
+  --vg-text-muted:   #6b7280;
+  --vg-text-subtle:  #9ca3af;
+
+  --vg-border:       rgba(29, 26, 68, 0.08);
+  --vg-border-strong:rgba(29, 26, 68, 0.16);
+
+  --vg-radius-card:  16px;
+  --vg-radius-item:  10px;
+  --vg-radius-pill:  999px;
+
+  --vg-sidebar-w:    210px;
+  --vg-header-h:     56px;
+
+  /* Firmas de gradient — usar como var(--vg-gradient-brand) en fondos, bordes, glows */
+  --vg-gradient-brand: linear-gradient(135deg, #3b3486 0%, #6764b8 45%, #38bdf8 100%);
+  --vg-gradient-sky:   linear-gradient(135deg, #38bdf8 0%, #b0e2fb 100%);
+  --vg-gradient-line:  linear-gradient(90deg, #3b3486 0%, #38bdf8 100%);
+  --vg-glow-accent:    0 0 24px rgba(56, 189, 248, 0.28);
+  --vg-glow-primary:   0 12px 32px -14px rgba(59, 52, 134, 0.32);
+}
+
+/* Reset + tipografia base */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--vg-text);
+  background: var(--vg-surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Aurora background — mesh sutil de gradientes fijos detras del contenido */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 55% 40% at 12% 8%,  rgba(56, 189, 248, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 88% 92%, rgba(59, 52, 134, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 25% at 92% 12%, rgba(126, 207, 248, 0.10) 0%, transparent 60%);
+  animation: vg-aurora 24s ease-in-out infinite alternate;
+}
+#root { position: relative; z-index: 1; }
+
+@keyframes vg-aurora {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-1%, 1%, 0) scale(1.02); }
+  100% { transform: translate3d(1%, -1%, 0) scale(1); }
+}
+
+/* Scrollbars suaves */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(29, 26, 68, 0.12);
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(29, 26, 68, 0.24); }
+* { scrollbar-width: thin; scrollbar-color: rgba(29, 26, 68, 0.16) transparent; }
+
+::selection {
+  background: rgba(56, 189, 248, 0.24);
+  color: var(--vg-primary);
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--vg-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   Biblioteca de animaciones
+   ============================================================ */
+
+/* Entrada suave con stagger — se aplica a los hijos con delay incremental */
+@keyframes vg-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.vg-stagger > * {
+  opacity: 0;
+  animation: vg-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.vg-stagger > *:nth-child(1)  { animation-delay: 0.02s; }
+.vg-stagger > *:nth-child(2)  { animation-delay: 0.06s; }
+.vg-stagger > *:nth-child(3)  { animation-delay: 0.10s; }
+.vg-stagger > *:nth-child(4)  { animation-delay: 0.14s; }
+.vg-stagger > *:nth-child(5)  { animation-delay: 0.18s; }
+.vg-stagger > *:nth-child(6)  { animation-delay: 0.22s; }
+.vg-stagger > *:nth-child(7)  { animation-delay: 0.26s; }
+.vg-stagger > *:nth-child(8)  { animation-delay: 0.30s; }
+.vg-stagger > *:nth-child(9)  { animation-delay: 0.34s; }
+.vg-stagger > *:nth-child(10) { animation-delay: 0.38s; }
+.vg-stagger > *:nth-child(n+11) { animation-delay: 0.42s; }
+
+/* Fade slide para cambio de modulo */
+@keyframes vg-fade-slide {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.vg-module-enter { animation: vg-fade-slide 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Fade in overlays */
+@keyframes vg-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Slide in desde la derecha */
+@keyframes vg-slide-in {
+  from { transform: translateX(30px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* Pulse suave */
+@keyframes vg-pulse {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+.vg-pulse { animation: vg-pulse 2s ease-in-out infinite; }
+
+/* Shimmer barrer horizontal — usar sobre elementos coloreados */
+@keyframes vg-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+.vg-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.vg-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 40%;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  animation: vg-shimmer 2.4s ease-in-out infinite;
+}
+
+/* Glow pulsante para elementos importantes */
+@keyframes vg-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4); }
+  50%      { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+}
+.vg-glow { animation: vg-glow 2.2s ease-in-out infinite; }
+
+/* Float suave — para iconos y decoraciones */
+@keyframes vg-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+.vg-float { animation: vg-float 3.6s ease-in-out infinite; }
+
+/* Card hover con glow */
+.vg-card-hover {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s ease-out;
+}
+.vg-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 32px -14px rgba(59, 52, 134, 0.28),
+    0 0 0 1px rgba(56, 189, 248, 0.12);
+}
+
+/* Gradient border helper — envolvente con line gradient sutil arriba */
+.vg-brand-line {
+  position: relative;
+}
+.vg-brand-line::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 12px; right: 12px;
+  height: 2px;
+  background: var(--vg-gradient-line);
+  border-radius: 0 0 2px 2px;
+  opacity: 0.85;
+}
+
+/* Numero grande destacado con leve tracking */
+.vg-numeric {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: -0.5px;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  body::before { animation: none; }
+}
